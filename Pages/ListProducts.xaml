@@ -1,0 +1,70 @@
+﻿<Page x:Class="dem_with_autho.Pages.ListProducts"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:dem_with_autho.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="ListProducts" Background="White" IsVisibleChanged="Page_IsVisibleChanged_1">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200*"/>
+            <ColumnDefinition Width="200*"/>
+            <ColumnDefinition Width="200*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Button Grid.Column="0" Grid.ColumnSpan="3" Grid.Row="0" HorizontalAlignment="Left" x:Name="btnOrders" Content="Заказы" Click="btnOrders_Click" Margin="10" Visibility="Collapsed"/>
+        <TextBlock Grid.Column="3" Grid.Row="0" Grid.ColumnSpan="3" Name="tbUser" HorizontalAlignment="Right" Visibility="Collapsed"/>
+
+        <TextBox Grid.Column="0" Grid.Row="1" Name="tbSearch" SelectionChanged="tbSearch_SelectionChanged" Width="150" Height="30" Visibility="Collapsed"/>
+        <ComboBox Grid.Column="1" Grid.Row="1" Name="cbFilter" SelectedValue="0" SelectedValuePath="provider_id" DisplayMemberPath="name_provider" SelectionChanged="cbFilter_SelectionChanged" Width="150" Height="30" Visibility="Collapsed"/>
+        <ComboBox Grid.Column="2" Grid.Row="1" Name="cbSort" SelectedIndex="0" SelectionChanged="cbSort_SelectionChanged" Width="150" Height="30" Visibility="Collapsed"/>
+
+        <ListView Name="LviewProducts" Grid.Column="0" Grid.ColumnSpan="3" Grid.Row="2" MouseDoubleClick="LviewProducts_MouseDoubleClick" Margin="10" d:ItemsSource="{d:SampleData ItemCount=2}">
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                </Style>
+            </ListView.ItemContainerStyle>
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="Black" BorderThickness="1" Background="{Binding Background}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="220"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="100"/>
+                            </Grid.ColumnDefinitions>
+                            <Image Width="200" Height="100" Margin="5" Source="{Binding ImgPath}"/>
+                            <StackPanel Grid.Column="1" Margin="5">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding category_products.name_category}" FontWeight="Bold"/>
+                                    <TextBlock Text="|" FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding products.name_product}" FontWeight="Bold"/>
+                                </StackPanel>
+                                <TextBlock Text="{Binding description_product, StringFormat='Описание товара: \{0}'}" TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding manufacturers.name_manufacturer, StringFormat='Проиводитель: \{0}'}"/>
+                                <TextBlock Text="{Binding providers.name_provider, StringFormat='Поставщик: \{0}'}"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding CostLineThrogh, StringFormat='Цена: \{0}'}" Foreground="Red" Margin="0"/>
+                                    <TextBlock Text="{Binding CostWithDiscount, StringFormat='Цена: \{0}'}" Margin="0"/>
+                                </StackPanel>
+                                <TextBlock Text="{Binding unit.unit_name, StringFormat='Единица измерения: \{0}'}"/>
+                                <TextBlock Text="{Binding quantity, StringFormat='Количество на складе: \{0}'}"/>
+                            </StackPanel>
+                            <TextBlock Grid.Column="2" Text="{Binding current_discount, StringFormat='\{0}%'}" VerticalAlignment="Center"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+        <Button Grid.Column="1" Grid.Row="3" Content="Добавить товар" x:Name="btnAddProduct" Click="btnAddProduct_Click" Visibility="Collapsed"/>
+    </Grid>
+</Page>

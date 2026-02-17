@@ -1,0 +1,43 @@
+﻿<Page x:Class="dem_with_autho.Pages.AddEditOrder"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:dem_with_autho.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="AddEditOrder" Background="White">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="220"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+            <TextBlock Text="Артикул:"/>
+            <TextBlock Text="{Binding code}"/>
+
+            <TextBlock Text="Клиент:"/>
+            <ComboBox Name="cbClient" SelectedValue="{Binding user_id}" SelectedValuePath="id" DisplayMemberPath="FullName"/>
+
+            <TextBlock Text="Статус:"/>
+            <ComboBox Name="cbStatus" SelectedValue="{Binding status_order_id}" SelectedValuePath="id" DisplayMemberPath="title"/>
+
+            <TextBlock Text="Пункт выдачи:"/>
+            <ComboBox Name="cbPickUpPoint" SelectedValue="{Binding address}" SelectedValuePath="id" DisplayMemberPath="address_index"/>
+
+            <TextBlock Text="Дата заказа:"/>
+            <TextBox Name="tbOrderDate" Text="{Binding date_order, StringFormat='dd.MM.yyyy'}"/>
+
+            <TextBlock Text="Дата доставки:"/>
+            <TextBox Name="tbDeliveryDate" Text="{Binding date_delivery, StringFormat='dd.MM.yyyy'}"/>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button x:Name="btnDelete" Content="Удалить" Click="btnDelete_Click" Visibility="Collapsed" Margin="15"/>
+                <Button x:Name="btnSave" Content="Сохранить" Click="btnSave_Click" Margin="15"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Page>
