@@ -38,7 +38,7 @@ namespace dem_with_autho.Pages
             if (user != null) // проверяем какой пользователь для отображения соответствующего функционала
             {
                 currentUser = user;
-                tblUser.Text = $"{currentUser.role.name_role}: {currentUser.last_name} {currentUser.first_name} {currentUser.middle_name}";
+                tbUser.Text = $"{currentUser.role.name_role}: {currentUser.last_name} {currentUser.first_name} {currentUser.middle_name}";
 
                 if (currentUser.role_id == 1 || currentUser.role_id == 2)
                 {
@@ -49,7 +49,7 @@ namespace dem_with_autho.Pages
                 }
                 if (currentUser.role_id == 1) { btnAddProduct.Visibility = Visibility.Visible; }
             }
-            else { tblUser.Text = "Пользователь: Гость"; }
+            else { tbUser.Text = "Пользователь: Гость"; }
 
             LoadProduct();
         }
@@ -125,7 +125,7 @@ namespace dem_with_autho.Pages
 
         private void btnAddProduct_Click(object sender, RoutedEventArgs e)
         {
-            NavigationService.Navigate(new AddEditProduct(/*null*/));
+            NavigationService.Navigate(new AddEditProduct(null));
         }
 
         private void Page_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
