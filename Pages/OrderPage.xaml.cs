@@ -12,17 +12,18 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using dem_with_autho.Model;
 
 namespace dem_with_autho.Pages
 {
-    /// <summary>
-    /// Логика взаимодействия для OrderPage.xaml
-    /// </summary>
     public partial class OrderPage : Page
     {
-        public OrderPage()
+        users currentUser;
+
+        public OrderPage(users user)
         {
             InitializeComponent();
+            currentUser = user;
         }
 
         private void LviewOrders_MouseDoubleClick(object sender, MouseButtonEventArgs e)
@@ -37,7 +38,25 @@ namespace dem_with_autho.Pages
 
         private void Page_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
         {
+            if (Visibility == Visibility.Visible)
+            {
+                LoadOrders();
+            }
+        }
 
+        private void LoadOrders()
+        {
+            using (var context = new shoes_companyEntities())
+            {
+                var orders = context.orders.Include("users").Include("status_order").Include("address").ToList();
+
+                if (currentUser != null && currentUser.role_id != 1)
+                {
+                    orders = orders.Where(o => o.user_id == currentUser.user_id).ToList();
+                }
+
+                LviewOrders.ItemsSource = orders;
+            }
         }
     }
 }

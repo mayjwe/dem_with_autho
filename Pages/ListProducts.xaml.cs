@@ -115,12 +115,12 @@ namespace dem_with_autho.Pages
 
         private void LviewProducts_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
-            /*
+            
             if (currentUser.role_id == 1)
             {
                 NavigationService.Navigate(new AddEditProduct(LviewProducts.SelectedItem as products));
             }
-            */
+           
         }
 
         private void btnAddProduct_Click(object sender, RoutedEventArgs e)
@@ -143,7 +143,7 @@ namespace dem_with_autho.Pages
 
         private void btnOrders_Click(object sender, RoutedEventArgs e)
         {
-            NavigationService.Navigate(new OrderPage(/*currentUser*/));
+            NavigationService.Navigate(new OrderPage(currentUser));
         }
 
         private void Page_IsVisibleChanged_1(object sender, DependencyPropertyChangedEventArgs e)

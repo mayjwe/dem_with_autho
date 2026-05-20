@@ -21,7 +21,7 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <Button Grid.Column="0" Grid.ColumnSpan="3" Grid.Row="0" HorizontalAlignment="Left" x:Name="btnOrders" Content="Заказы" Click="btnOrders_Click" Margin="10" Visibility="Collapsed"/>
-        <TextBlock Grid.Column="3" Grid.Row="0" Grid.ColumnSpan="3" Name="tbUser" HorizontalAlignment="Right" Visibility="Collapsed"/>
+        <TextBlock Grid.Column="2" Grid.ColumnSpan="3" Grid.Row="0" Name="tbUser" HorizontalAlignment="Right" Margin="10" VerticalAlignment="Center" FontSize="14" FontWeight="Bold"/>
 
         <TextBox Grid.Column="0" Grid.Row="1" Name="tbSearch" SelectionChanged="tbSearch_SelectionChanged" Width="150" Height="30" Visibility="Collapsed"/>
         <ComboBox Grid.Column="1" Grid.Row="1" Name="cbFilter" SelectedValue="0" SelectedValuePath="provider_id" DisplayMemberPath="name_provider" SelectionChanged="cbFilter_SelectionChanged" Width="150" Height="30" Visibility="Collapsed"/>
